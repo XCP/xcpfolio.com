@@ -1,19 +1,20 @@
 import { NextResponse } from 'next/server';
+import { counterpartyRead } from '@/lib/counterparty-read';
 
 export async function GET() {
-  // Check if we can reach the Counterparty API
-  let apiStatus = 'unknown';
+  let apiStatus = 'unhealthy';
   try {
-    const response = await fetch('https://api.counterparty.io/v2/', {
+    const response = await counterpartyRead('https://api.counterparty.io:4000/v2/', {
       signal: AbortSignal.timeout(5000)
     });
-    apiStatus = response.ok ? 'healthy' : 'degraded';
-  } catch (error) {
+    const body = response.ok ? await response.json() : null;
+    apiStatus = body?.result?.server_ready === true ? 'healthy' : 'degraded';
+  } catch {
     apiStatus = 'unhealthy';
   }
 
   const health = {
-    status: 'healthy',
+    status: apiStatus,
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
     environment: process.env.NODE_ENV,
@@ -24,7 +25,7 @@ export async function GET() {
   };
 
   return NextResponse.json(health, {
-    status: 200,
+    status: apiStatus === 'healthy' ? 200 : 503,
     headers: {
       'Cache-Control': 'no-cache, no-store, must-revalidate',
     }
