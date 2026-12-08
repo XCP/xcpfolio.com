@@ -4,7 +4,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/.well-known/:path*', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
-      { source: '/XCP.png', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
+      {
+        source: '/.well-known/wallet-app.json',
+        headers: [{ key: 'Content-Type', value: 'application/json; charset=utf-8' }],
+      },
+      { source: '/wallet-app/:path*', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
       {
         source: '/:path*',
         headers: [
