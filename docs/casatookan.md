@@ -4,7 +4,7 @@ The app manifest at `/.well-known/wallet-app.json` reuses the existing site icon
 
 ## Wallet connection pilot
 
-Build with `NEXT_PUBLIC_CASATOOKAN_ENABLED=true` to include Casa Tookan in the SDK chooser. It is off by default. The SDK is pinned to `v0.6.0` (`1548705932b6af1053aad27805753ce2ca0e7240`, XCP/wallet-sdk#13), including revoked-grant recovery, session-listener restart, Taproot compose and declared-fee support.
+Casa Tookan is included in the SDK chooser by default. Set `NEXT_PUBLIC_CASATOOKAN_ENABLED=false` at build time to disable it. The SDK is pinned to `v0.6.0` (`1548705932b6af1053aad27805753ce2ca0e7240`, XCP/wallet-sdk#13), including revoked-grant recovery, session-listener restart, Taproot compose and declared-fee support.
 
 Mainnet Legacy, Native SegWit and BIP-86 Taproot accounts are supported. Ordinary compose flows use the SDK PSBT fallback. The adapter supports selected inputs, foreign signatures, non-ALL authorizations and one approval for up to 20 PSBTs. Every PSBT is limited to 64 KiB, with explicit prevouts. Nested SegWit, multisig and script-path commit/reveal remain unsupported. Casa does not validate application intents; existing site validation remains required.
 
@@ -12,7 +12,7 @@ Mainnet Legacy, Native SegWit and BIP-86 Taproot accounts are supported. Ordinar
 
 The SDK has separate live web-development-signer evidence in its PR. These site regressions are simulated-provider tests, not installed iOS/Android or funded-trade verification. Those checks remain required before enabling production.
 
-## Local QA — 2026-10-20
+## Local QA â€” 2026-10-20
 
 Seven enabled browser checks and two disabled-pilot checks passed on `/how-it-works`. Typecheck and all 17 Jest tests passed. Browser specs are excluded from Jest. All lockfiles pass `npm ci --dry-run --ignore-scripts`.
 

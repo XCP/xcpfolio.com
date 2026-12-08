@@ -22,7 +22,7 @@ const STATUS: Record<WalletReadyState, XcpWalletStatus> = {
 }
 
 const wallets = discoverWallets(
-  process.env.NEXT_PUBLIC_CASATOOKAN_ENABLED === 'true'
+  process.env.NEXT_PUBLIC_CASATOOKAN_ENABLED !== 'false'
     ? [...KNOWN_WALLETS, CASATOOKAN_WALLET]
     : KNOWN_WALLETS,
 )
