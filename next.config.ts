@@ -39,7 +39,15 @@ const nextConfig: NextConfig = {
         ]
       }
     ]
-  }
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/:asset.json',
+        destination: '/data/assets/:asset.json',
+      },
+    ];
+  },
 };
 
 export default nextConfig;

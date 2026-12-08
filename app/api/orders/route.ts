@@ -5,11 +5,13 @@ const BOT_API_URL = process.env.BOT_API_URL || 'http://localhost:3001';
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const limit = searchParams.get('limit') || '50';
-    
+    const parsedLimit = parseInt(searchParams.get('limit') || '50', 10);
+    const limit = Number.isFinite(parsedLimit) && parsedLimit >= 1 ? Math.min(parsedLimit, 200) : 50;
+
     // Fetch from bot API
     const response = await fetch(`${BOT_API_URL}/api/orders?limit=${limit}`, {
       cache: 'no-store', // Always fetch fresh data
+      signal: AbortSignal.timeout(5000),
       headers: {
         'Accept': 'application/json',
       }

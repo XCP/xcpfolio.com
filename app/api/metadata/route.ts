@@ -64,8 +64,8 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const forceRefresh = searchParams.get('refresh') === 'true';
   
-  // Clear cache if force refresh
-  if (forceRefresh) {
+  // Only allow unauthenticated cache-busting in development
+  if (forceRefresh && process.env.NODE_ENV === 'development') {
     cachedMetadata = null;
     cacheTime = 0;
   }
@@ -87,9 +87,9 @@ export async function GET(request: Request) {
     totalAssets: metadata.length
   }, {
     headers: {
-      'Cache-Control': process.env.NODE_ENV === 'development' 
+      'Cache-Control': process.env.NODE_ENV === 'development'
         ? 'no-cache' // No caching in development
-        : 'public, max-age=3600', // Cache for 1 hour in production
+        : 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400', // Cache for 1 hour in production
     },
   });
 }
